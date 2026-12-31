@@ -1,0 +1,41 @@
+{
+ "features": [
+  "u-g",
+  "g-r",
+  "r-i",
+  "i-z",
+  "c-o",
+  "Y-J",
+  "J-H",
+  "J-K",
+  "H-K",
+  "V-R",
+  "V-I",
+  "BV",
+  "G1_V",
+  "G2_V",
+  "G1_o",
+  "G2_o",
+  "log_pV",
+  "pIR_pV",
+  "a",
+  "e",
+  "i",
+  "q",
+  "tj",
+  "H",
+  "ist_neo_f",
+  "log_radar_alb",
+  "sc_oc"
+ ],
+ "classes": [
+  "S",
+  "C",
+  "PD",
+  "M",
+  "E",
+  "V",
+  "A",
+  "KL"
+ ]
+}

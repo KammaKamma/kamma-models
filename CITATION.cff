@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+title: "KAMMA models: machine-learning models for meteors, craters and asteroids"
+message: "Please cite the model name, version and Credit ID, for example KammaMover v1.0 (KAMMA-AST-01)."
+type: software
+authors:
+  - alias: KammaKamma
+    name: KammaKamma
+version: 1.0.0
+date-released: 2026-12-31
+repository-code: "https://github.com/KammaKamma/kamma-models"
+license: [MIT, CC-BY-4.0]
+keywords: [meteors, fireballs, meteorites, asteroids, impact craters, ZTF, Gaia, machine learning]

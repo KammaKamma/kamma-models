@@ -1,0 +1,10 @@
+{
+ "features": [
+  "v_init_kms",
+  "neigung_grad",
+  "ln_m0",
+  "h_anf_km",
+  "peak_mag",
+  "sporadisch"
+ ]
+}

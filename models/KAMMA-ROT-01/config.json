@@ -1,0 +1,23 @@
+{
+ "features": [
+  "rang",
+  "log_f",
+  "staerke",
+  "staerke_rel",
+  "staerke_median",
+  "alias_abstand",
+  "amp",
+  "n",
+  "zeitbasis"
+ ],
+ "gaia_frequencies_per_day": [
+  4.0,
+  13.521126760563382,
+  8.0,
+  12.0
+ ],
+ "search_range_per_day": [
+  0.3,
+  30.0
+ ]
+}

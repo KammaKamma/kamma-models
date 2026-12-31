@@ -1,0 +1,152 @@
+{
+ "author": "KammaKamma",
+ "url": "https://github.com/KammaKamma/kamma-models",
+ "released": "2026-12-31",
+ "models": [
+  {
+   "id": "KAMMA-MET-01",
+   "name": "KammaBolide",
+   "version": "1.0",
+   "internal_name": "modell_gross",
+   "task": "Reads a finished meteor trajectory and rates brightness, fireball yes/no and type",
+   "result": "Fireballs: AUC 0.995, average precision 0.89. Peak brightness within 0.19 mag on average",
+   "sha256": {
+    "config.json": "051d4a074454c70ce4b505f9f059daf7a343f1d185e6d78e0a5a27d53fa84e31",
+    "weights.npz": "0e3de2e75ac0ee989b800b41c58a57c1d6cf47ec2c2643033a3ba6ca25686a51"
+   }
+  },
+  {
+   "id": "KAMMA-MET-02",
+   "name": "KammaAblation",
+   "version": "1.0",
+   "internal_name": "ki_verglueh / ki_sigma",
+   "task": "Predicts at what height a meteor burns out, from its entry values",
+   "result": "End height within 1.6 km on average (physics alone: 3.0 km)",
+   "sha256": {
+    "config.json": "783996e783c5f4f7469d377d63758c8a517e8806dc6a162118e3906f5271e165",
+    "end_height_q10.txt": "7f2419189016855020ee4f68de8ef43cd951c95cbcd6d91dca4edab94e854bf4",
+    "end_height_q50.txt": "505b3b7820460a8a1356445993a7119bc64df3869e338d4135df37bc188319d0",
+    "end_height_q90.txt": "f5890f740bcd9efda0cc271f56eec5f6a89fb928483cc124d7ff5e0aec441286",
+    "ln_sigma_q10.txt": "8cccf9454f2389b86cc63c54cff3c84ba38f3e4574ae830926eaa045817e1443",
+    "ln_sigma_q50.txt": "5e28522c20b00735c9bf98990066228f71cd5859ca3178029f36167f5d8714d6",
+    "ln_sigma_q90.txt": "aee9c3b349072a548e24be7a3548275f8150b15343760ade9dfa5be279e8f70b"
+   }
+  },
+  {
+   "id": "KAMMA-MET-03",
+   "name": "KammaRadarfall",
+   "version": "1.0",
+   "internal_name": "fallzwilling baum + netz",
+   "task": "Searches weather radar for echoes of falling stones",
+   "result": "Finds 30 % of simulated falls at 4.4 % false alarms (old rule: 15 % at 5.5 %)",
+   "sha256": {
+    "config.json": "3f4a293dc2fa69c4f38603137f6f25a8fac92701cfe35593cf04410e220b934f",
+    "net.safetensors": "33d7945be76c918431635b5e20a16013fc7fa3978c3ffff0ee7b3c6f4f041c52",
+    "trees.npz": "4f144d72b7dd3ea1412541334a0c881d7e6eda9beb13021284cb062d1204136f"
+   }
+  },
+  {
+   "id": "KAMMA-CRA-01",
+   "name": "KammaCrater",
+   "version": "1.0",
+   "internal_name": "krater_v2_kv",
+   "task": "Looks for impact structures in elevation data (experimental)",
+   "result": "15 of 41 real craters found at 1 % false alarms (simple ring rule: 14)",
+   "sha256": {
+    "config.json": "0a303cd374d89181e963daa040311cb59dff025cf1745e52084df8e1ee9cd673",
+    "net_fold0.safetensors": "823429e9771376ed959111465de36319cc8b0e3e82df6ac4375fdc363c193594",
+    "net_fold1.safetensors": "f0d9d697330229e2f8f760f02b0dd2a6eea39115dc69792a50d76a5ab8429f83",
+    "net_fold2.safetensors": "5d4d46d245ac46d464f34538a9599ad47dcc93b361d74834aa9978b31e31f2f0",
+    "net_fold3.safetensors": "ec69ff95bb6db0dff48dfce8b02e5ddac3daac9fef5b81e68985a759809d1a6e",
+    "net_fold4.safetensors": "2d7d9eb99eac716326eadc7ca8698aab5847405175fe9cd8148c320c6051a23d"
+   }
+  },
+  {
+   "id": "KAMMA-AST-01",
+   "name": "KammaMover",
+   "version": "1.0",
+   "internal_name": "ztf_kombi_haerte (H2, v99 + ztf_mess_v5)",
+   "task": "Recognises moving small bodies in ZTF alerts",
+   "result": "93 % of known asteroids recognised at 0.1 % false alarms",
+   "sha256": {
+    "config.json": "3e51e53d4b7870fa63d150d7b307582d6688d48245ad8ad38898bfc0291d66db",
+    "net.safetensors": "2091b7b6ab5fd83adc5db6f3bf7f3490421eaa63939a91df254f19ce490d930a",
+    "trees.npz": "abab834b1fc649afce96ce3036525821ba1b089ff63b7c28f589f98bac58d6cd"
+   }
+  },
+  {
+   "id": "KAMMA-AST-02",
+   "name": "KammaTrack",
+   "version": "1.0",
+   "internal_name": "ki.py, modell_ohne_bewegung",
+   "task": "Separates real faint asteroids from chance hits in a multi-image search",
+   "result": "Keeps 94 % of real asteroids at 5 false alarms per 100 fields (rule: 52 %)",
+   "sha256": {
+    "config.json": "945b94f4b6e7c256dfb7c437c153edd9db5a5e30ec097b2f0ccda5c1528d6c22",
+    "trees.npz": "1bce7349bf4f727729d7e1c6eda08a11a47c6fbbd5197d7070c71ecb77ac8b74"
+   }
+  },
+  {
+   "id": "KAMMA-MAT-01",
+   "name": "KammaMaterial",
+   "version": "1.0",
+   "internal_name": "materialmodell",
+   "task": "Estimates an asteroid's material from colours, albedo and orbit",
+   "result": "73 % correct in 8 classes (always the most common class: 43 %). Near-Earth: hardly any gain",
+   "sha256": {
+    "config.json": "5a03df160308750975ba7e137702ab396dc86bcb6fdc9453e778d0e6f914766e",
+    "model.txt.gz": "ee7f16a2552e02e7da0a24c6803783306645112685d23728c96b4f1e00f95d0d"
+   }
+  },
+  {
+   "id": "KAMMA-MAT-02",
+   "name": "KammaSpectra",
+   "version": "1.0",
+   "internal_name": "spektrum_v5_haerte",
+   "task": "Reads an asteroid's class from its Gaia spectrum",
+   "result": "72 % correct in 9 classes (always the most common class: 42 %)",
+   "sha256": {
+    "config.json": "555f22226a5a24bc9adce52193f3494f1704a2bc365f73aa84b86e2ac3230fbd",
+    "net.safetensors": "2c9f60fb4546e4464976e79cd6dc15eb102fa9fc5698779e4582f34ae30dbce5"
+   }
+  },
+  {
+   "id": "KAMMA-MAT-03",
+   "name": "KammaAlbedo",
+   "version": "1.0",
+   "internal_name": "albedo_v3",
+   "task": "Estimates how dark or bright an asteroid's surface is",
+   "result": "Typical error 19 %",
+   "sha256": {
+    "config.json": "341952207238287710710e1b25e14b31f01eb80f2004b4ec87f3cb746d9b169a",
+    "trees_mid.npz": "64b65f6132f4ddebf98ea3869a145a619088bda94226fa840a21ed61d40737ca",
+    "trees_q10.npz": "0261d9d81033cc3c1db255f99c301ebedc7ccf1a60f93b7c0447b41ac789991e",
+    "trees_q90.npz": "8d0459598023524caefccdc267646c35cc8bd39af47e7c16ef741c15b147666c"
+   }
+  },
+  {
+   "id": "KAMMA-ROT-01",
+   "name": "KammaSpin",
+   "version": "1.0",
+   "internal_name": "lichtkurve_v3",
+   "task": "Picks the right rotation period from a Gaia light curve",
+   "result": "56 % correct periods (strongest peak: 49 %), 87 % when it is confident",
+   "sha256": {
+    "config.json": "d278c3c15c8b0399e548800872a297320beba0e237b7578ebda8d7cd654379a0",
+    "trees.npz": "1537689288e62a29e0f4b874da08a331c7996245e38ae4d0416bacb6791d5144"
+   }
+  },
+  {
+   "id": "KAMMA-FAM-01",
+   "name": "KammaFamily",
+   "version": "1.0",
+   "internal_name": "familien_v2",
+   "task": "Assigns an asteroid to a collisional family or the background",
+   "result": "85 % agreement with the AstDyS family list",
+   "sha256": {
+    "config.json": "7202e138d8101a222d9ce59585dcd5e30b1d66ca3cd0df021e5f9f97fcf916c2",
+    "net.safetensors": "fb463efd82c05df9db73ddec9eded9c51d82f20e56ecf8bc1c30c794149bf501"
+   }
+  }
+ ]
+}

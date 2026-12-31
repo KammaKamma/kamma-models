@@ -1,0 +1,31 @@
+{
+ "features": [
+  "score",
+  "n_bilder",
+  "n_gruppen",
+  "snr_min",
+  "snr_med",
+  "snr_max",
+  "snr_sum",
+  "psf_min",
+  "psf_med",
+  "neg_min",
+  "elong_max",
+  "groesse_med",
+  "fluss_chi2",
+  "pos_rms",
+  "pos_max",
+  "statisch_med",
+  "statisch_max",
+  "hell_abstand",
+  "hell_mag",
+  "im_katalog",
+  "seeing",
+  "dichte"
+ ],
+ "thresholds_by_false_alarms_per_100_fields": {
+  "1": 0.7526670737497222,
+  "5": 0.2952673588351625,
+  "20": 0.045606763967230964
+ }
+}
