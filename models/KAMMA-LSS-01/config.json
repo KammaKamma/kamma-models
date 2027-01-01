@@ -1,0 +1,53 @@
+{
+ "inputs": [
+  "ra",
+  "dec",
+  "cz",
+  "k_mag",
+  "morph"
+ ],
+ "features": [
+  "ld3",
+  "ld10",
+  "ld30",
+  "n_5mpc",
+  "rel10",
+  "linear",
+  "flach",
+  "rund",
+  "zur_sichtlinie",
+  "r",
+  "zyl_n_0_5",
+  "zyl_ueber_0_5",
+  "zyl_sig_0_5",
+  "zyl_licht_0_5",
+  "zyl_fruh_0_5",
+  "zyl_n_1_0",
+  "zyl_ueber_1_0",
+  "zyl_sig_1_0",
+  "zyl_licht_1_0",
+  "zyl_fruh_1_0",
+  "zyl_n_2_0",
+  "zyl_ueber_2_0",
+  "zyl_sig_2_0",
+  "zyl_licht_2_0",
+  "zyl_fruh_2_0",
+  "zyl_n_4_0",
+  "zyl_ueber_4_0",
+  "zyl_sig_4_0",
+  "zyl_licht_4_0",
+  "zyl_fruh_4_0",
+  "MK",
+  "morph"
+ ],
+ "classes": [
+  "field",
+  "cluster_member"
+ ],
+ "test": {
+  "auc": 0.9438,
+  "found_at_1pct": 0.4092,
+  "found_at_5pct": 0.6906,
+  "degraded_inputs_auc": 0.9185
+ }
+}

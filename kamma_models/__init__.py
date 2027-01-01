@@ -1,38 +1,19 @@
 """KAMMA models: load a model by its Credit ID, for example ``load("KAMMA-MET-01")``."""
 import datetime as _dt
 import gzip
-import json
 import math
 from pathlib import Path
 
 import numpy as np
 
+from . import catalogue as _c
+from . import images as _i
+from .base import N, Base as _Base, net as _net
+from .spin import Spin
 from .trees import Trees, sigmoid, softmax
 
 ROOT = Path(__file__).resolve().parent.parent / "models"
-__version__ = "1.0.0"
-N = float("nan")
-
-
-def _net(net, path):
-    from safetensors.torch import load_file
-    net.load_state_dict(load_file(str(path)))
-    return net.eval()
-
-
-class _Base:
-    def __init__(self, folder):
-        self.dir = folder
-        self.cfg = json.loads((folder / "config.json").read_text(encoding="utf-8"))
-        self.setup()
-
-    def table(self, rows):
-        """List of dicts -> feature matrix in the trained order. Missing keys or None become NaN."""
-        f = self.cfg["features"]
-        unknown = set().union(*rows) - set(f)
-        if unknown:
-            raise KeyError(f"unknown features: {sorted(unknown)}; expected {f}")
-        return np.array([[N if r.get(k) is None else float(r[k]) for k in f] for r in rows])
+__version__ = "1.1.0"
 
 
 class Bolide(_Base):
@@ -90,8 +71,16 @@ class Bolide(_Base):
                 out[h["name"]] = sigmoid(z[:, 0]) if h["type"] == "bin" else softmax(z)
         return out
 
-    def predict(self, events):
-        return self.predict_features(self.features(events))
+    def predict(self, events, location="auto"):
+        """location="auto": the model learned in Central Europe only. For meteors that began elsewhere the place is set to
+        the centre of the training region, which keeps the accuracy. location="keep" uses the coordinates as given (version 1.0 behaviour)."""
+        X = self.features(events)
+        if location == "auto":
+            la, lo = (np.array([N if r.get(k) is None else float(r[k]) for r in events]) for k in ("lat_beg", "lon_beg"))
+            (a, b), (c, d) = self.cfg["trained_region"]["lat"], self.cfg["trained_region"]["lon"]
+            away = np.isfinite(la) & np.isfinite(lo) & ~((la >= a) & (la <= b) & (lo >= c) & (lo <= d))
+            X[np.ix_(away, [5, 6, 8, 9])] = 0
+        return self.predict_features(X)
 
 
 class Ablation(_Base):
@@ -243,47 +232,38 @@ class Albedo(_Base):
         return {q: 10 ** t.raw(X) for q, t in self.t.items()}
 
 
-class Spin(_Base):
-    """KAMMA-ROT-01"""
-    def setup(self):
-        self.t = Trees(self.dir / "trees.npz")
-
-    def predict(self, freq_per_day, power, median_power, magnitudes, time_span_days):
-        """One asteroid: up to 6 strongest Lomb-Scargle peaks, strongest first. Returns (period in hours, confidence)."""
-        f, p = np.asarray(freq_per_day, float), np.asarray(power, float)
-        amp = np.percentile(magnitudes, 95) - np.percentile(magnitudes, 5)
-        g = np.array([a * k for a in self.cfg["gaia_frequencies_per_day"] for k in (0.5, 1, 2)])
-        n = len(f)
-        X = np.column_stack([np.arange(n), np.log10(f), p, p / max(p[0], 1e-9), p / max(median_power, 1e-9),
-                             np.abs(f[:, None] - g).min(1), np.full(n, amp), np.full(n, len(magnitudes)), np.full(n, time_span_days)])
-        s = self.t.proba(X)
-        return 48 / f[s.argmax()], float(s.max())
-
-
 class Family(_Base):
     """KAMMA-FAM-01"""
     def setup(self):
         from .nets import FamilyNet
-        self.n = _net(FamilyNet(), self.dir / "net.safetensors")
+        self.n = {False: _net(FamilyNet(), self.dir / "net.safetensors"), True: _net(FamilyNet(), self.dir / "net_strict.safetensors")}
 
-    def predict(self, rows):
-        """Material inputs that are left out are set to "unknown", as in training."""
+    def predict(self, rows, strict=False):
+        """Material inputs that are left out are set to "unknown", as in training.
+        strict=True uses the version that names a family only when it is fairly sure (fewer families found, fewer false members)."""
         import torch
         X = self.table([{**{k: 0.0 for k in self.cfg["features"] if k.startswith(("mat_", "lalb", "hat_"))}, **r} for r in rows])
         X = ((X.astype(np.float32) - np.array(self.cfg["mean"], np.float32)) / np.array(self.cfg["std"], np.float32)).astype(np.float32)
         with torch.no_grad():
-            return torch.softmax(self.n(torch.from_numpy(X)), 1).numpy()
+            return torch.softmax(self.n[strict](torch.from_numpy(X)), 1).numpy()
 
 
 _CLASSES = {"KAMMA-MET-01": Bolide, "KAMMA-MET-02": Ablation, "KAMMA-MET-03": Radarfall, "KAMMA-CRA-01": Crater,
             "KAMMA-AST-01": Mover, "KAMMA-AST-02": Track, "KAMMA-MAT-01": Material, "KAMMA-MAT-02": Spectra,
-            "KAMMA-MAT-03": Albedo, "KAMMA-ROT-01": Spin, "KAMMA-FAM-01": Family}
+            "KAMMA-MAT-03": Albedo, "KAMMA-ROT-01": Spin, "KAMMA-FAM-01": Family,
+            "KAMMA-AST-03": _i.Streak, "KAMMA-AST-04": _c.Comet, "KAMMA-PLA-01": _c.Transit, "KAMMA-BIO-01": _i.Biosphere,
+            "KAMMA-TEC-01": _c.Dyson, "KAMMA-JUP-01": _i.Vortex, "KAMMA-STA-01": _c.Dwarf, "KAMMA-STA-02": _c.Disk,
+            "KAMMA-PSR-01": _c.Pulsar, "KAMMA-XRY-01": _c.Accretor, "KAMMA-GAM-01": _c.Gamma, "KAMMA-FRB-01": _c.Burst,
+            "KAMMA-TRA-01": _c.Transient, "KAMMA-NEB-01": _i.Bubble, "KAMMA-GAL-01": _i.Galaxy, "KAMMA-GAL-02": _i.Tidal,
+            "KAMMA-GAL-03": _c.Subhalo, "KAMMA-GAL-04": _c.Dim, "KAMMA-AGN-01": _c.Nucleus, "KAMMA-QSO-01": _c.Quasar,
+            "KAMMA-QSO-02": _c.Redshift, "KAMMA-LSS-01": _c.Cluster, "KAMMA-LSS-02": _c.Web, "KAMMA-JET-01": _i.Jet}
 _NAMES = {"Kamma" + c.__name__: i for i, c in _CLASSES.items()}
 
 
-def load(name):
-    """Load a model by Credit ID ("KAMMA-MET-01") or name ("KammaBolide")."""
+def load(name, folder=None):
+    """Load a model by Credit ID ("KAMMA-MET-01") or name ("KammaBolide").
+    folder: where config.json and the weights are, if not in models/<ID> of this repository (for example a Hugging Face download)."""
     i = _NAMES.get(name, name)
     if i not in _CLASSES:
         raise KeyError(f"{name}: choose one of {sorted(_CLASSES)} or {sorted(_NAMES)}")
-    return _CLASSES[i](ROOT / i)
+    return _CLASSES[i](Path(folder) if folder else ROOT / i)

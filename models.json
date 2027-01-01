@@ -1,17 +1,17 @@
 {
  "author": "KammaKamma",
  "url": "https://github.com/KammaKamma/kamma-models",
- "released": "2026-12-31",
+ "released": "2027-01-01",
  "models": [
   {
    "id": "KAMMA-MET-01",
    "name": "KammaBolide",
-   "version": "1.0",
+   "version": "1.1",
    "internal_name": "modell_gross",
    "task": "Reads a finished meteor trajectory and rates brightness, fireball yes/no and type",
    "result": "Fireballs: AUC 0.995, average precision 0.89. Peak brightness within 0.19 mag on average",
    "sha256": {
-    "config.json": "051d4a074454c70ce4b505f9f059daf7a343f1d185e6d78e0a5a27d53fa84e31",
+    "config.json": "ece8bc829a6af55084e82394db2b6508f4f734f8bf1e58682c47284170c21fc8",
     "weights.npz": "0e3de2e75ac0ee989b800b41c58a57c1d6cf47ec2c2643033a3ba6ca25686a51"
    }
   },
@@ -127,25 +127,326 @@
   {
    "id": "KAMMA-ROT-01",
    "name": "KammaSpin",
-   "version": "1.0",
-   "internal_name": "lichtkurve_v3",
-   "task": "Picks the right rotation period from a Gaia light curve",
-   "result": "56 % correct periods (strongest peak: 49 %), 87 % when it is confident",
+   "version": "1.1",
+   "internal_name": "lichtkurve_v3 / drehzeit_zusammen_v1",
+   "task": "Finds the rotation period of an asteroid in Gaia light curves",
+   "result": "Asteroids never seen before: 37 % correct (v1.0: 34 %), 97 % when it is very sure (17 % of cases)",
    "sha256": {
-    "config.json": "d278c3c15c8b0399e548800872a297320beba0e237b7578ebda8d7cd654379a0",
+    "config.json": "db3cf2c8237de167115dc980140057e1586efbb6874e8e9574c9471d3f10e296",
+    "stage1_noise.npz": "d40cb06875e96e1715b269c7a8e77c1cfe01862121e8b6e4f85fc9b5c7ef2507",
+    "stage1_partner.npz": "747e745d9c47de281321e105b0964419fe0cbc594dbb4af2bcc75263f182cfa9",
+    "stage1_v1.npz": "53a41c01f1f42179338448717b4e5def0f03cae600bc94677487c798ddddaa6f",
+    "stage2.npz": "f921b4c4ebac922e070998d08c20d63b3e86e4a727d2223bb1d4bae74c8502f3",
     "trees.npz": "1537689288e62a29e0f4b874da08a331c7996245e38ae4d0416bacb6791d5144"
    }
   },
   {
    "id": "KAMMA-FAM-01",
    "name": "KammaFamily",
-   "version": "1.0",
-   "internal_name": "familien_v2",
+   "version": "1.1",
+   "internal_name": "familien_v4a / familien_v4b",
    "task": "Assigns an asteroid to a collisional family or the background",
-   "result": "85 % agreement with the AstDyS family list",
+   "result": "87 % agreement with the AstDyS family list, 98 % averaged over the classes",
    "sha256": {
     "config.json": "7202e138d8101a222d9ce59585dcd5e30b1d66ca3cd0df021e5f9f97fcf916c2",
-    "net.safetensors": "fb463efd82c05df9db73ddec9eded9c51d82f20e56ecf8bc1c30c794149bf501"
+    "net.safetensors": "6d62c2db04d45d4f6f79b63845092504b0f08fbe948474996e0c81231c816346",
+    "net_strict.safetensors": "9628a6ac09eb6c112b2e3d884d80bdf7dcba361d518a430e19a3644cd13f244c"
+   }
+  },
+  {
+   "id": "KAMMA-AST-03",
+   "name": "KammaStreak",
+   "version": "1.0",
+   "internal_name": "lichtstrahl_v1",
+   "task": "Finds straight light trails in ZTF image cutouts",
+   "result": "Simulated trails: 88 to 98 % found at 0.1 % false alarms",
+   "sha256": {
+    "config.json": "47192aa2a8c60c041d5e3f7639bdb9aebdd6f4bcc80c083203083da6536f34ab",
+    "net.safetensors": "2195e9af7ccb099b2c0b9c8ea4d89ece330149c0737d18fac30f235a52335a34"
+   }
+  },
+  {
+   "id": "KAMMA-AST-04",
+   "name": "KammaComet",
+   "version": "1.0",
+   "internal_name": "komet_aus_bahn_v1 + schwarm",
+   "task": "Finds comet-like orbits among asteroids",
+   "result": "93 % of known comets found at 1 % false alarms (orbit alone)",
+   "sha256": {
+    "config.json": "4672040f9cd25c7dc01bda966976a0f4863027451f39b57cf36d8f7b481a0f3c",
+    "trees.npz": "b9bfb5d4645cbaec20c93ab73a4759e848f3cd3d2a1dba6bce98837e87f26544"
+   }
+  },
+  {
+   "id": "KAMMA-PLA-01",
+   "name": "KammaTransit",
+   "version": "1.0",
+   "internal_name": "bewohnbar_echtheit_v1 + schwarm",
+   "task": "Separates real planets from false alarms in Kepler and TESS transit signals",
+   "result": "Kepler: AUC 0.970. TESS: AUC 0.957",
+   "sha256": {
+    "config.json": "ad64d27f27b9638184820502568abc0e6ef5187c4cc2b206d8222d129e135b23",
+    "kepler.npz": "29d5863316ec132f79aa1391eb3d42151ff5100da0bec96295d9857c36331473",
+    "tess.npz": "5b345f6dd2948c4edbd5cff9ef596c6e19a3e766bc1064e123f7b6b34853d438"
+   }
+  },
+  {
+   "id": "KAMMA-BIO-01",
+   "name": "KammaBiosphere",
+   "version": "1.0",
+   "internal_name": "zivilisation_einfach_lebensspuren_v1",
+   "task": "Reads a planet's transmission spectrum: dead world, life-like gases or traces of industry",
+   "result": "Simulation only: 86 % correct in 7 classes at signal-to-noise 3",
+   "sha256": {
+    "config.json": "b3ceb3c78b79fea7e4d05ce27ec74fe035276ffc64684cb952ff7cf8f8098fae",
+    "net.safetensors": "2975abe797b8905ff975e696582f8ad4bf548dc461d74dda699c6a0eb39958e3"
+   }
+  },
+  {
+   "id": "KAMMA-TEC-01",
+   "name": "KammaDyson",
+   "version": "1.0",
+   "internal_name": "zivilisation_fortgeschritten_v1",
+   "task": "Looks for stars with an infrared excess like a partial Dyson sphere",
+   "result": "Simulated shells covering 10 % or more: over 96 % found at 0.1 % false alarms",
+   "sha256": {
+    "config.json": "1edebf97b476a0caa738a39ae47dcefcd5b039d7d21f7520dafaaa9f1653899b",
+    "trees.npz": "d0a0c6070f891b84b2beabbb4dac4465012c8d59044607ae8699ba06221105b6"
+   }
+  },
+  {
+   "id": "KAMMA-JUP-01",
+   "name": "KammaVortex",
+   "version": "1.0",
+   "internal_name": "wirbelbild_v1",
+   "task": "Sorts JunoCam close-ups of Jupiter: vortex, turbulent, cloud bands, featureless",
+   "result": "87 % correct in 4 classes (colour and latitude alone: 76 %)",
+   "sha256": {
+    "config.json": "5255567df0bd251330e7ce638163021f827aecf2a691f670aef496dd125022b5",
+    "net.safetensors": "08c819e9b0d48fd495580cbe40e033dfc2c5f14aab9f19de7e16db7456bc18c8"
+   }
+  },
+  {
+   "id": "KAMMA-STA-01",
+   "name": "KammaDwarf",
+   "version": "1.0",
+   "internal_name": "brauner_zwerg_v1 + schwarm",
+   "task": "Finds brown dwarfs and ultracool stars and estimates their spectral type",
+   "result": "AUC 0.960. Spectral type within 1 subclass in half of the cases",
+   "sha256": {
+    "config.json": "39f3304daaadaf33af83377d41aa13ed5c19742bbb5dc9b5ae32a5a6d7c05590",
+    "find.npz": "a89d5ee37c01f8c8685e2f023e92c41500eac41bc6ba5be0c143be76d237c97f",
+    "type.npz": "4e49357f32c6d30977e7a1429a132fdb5569109e6fe5ab183167611fd9f66edd"
+   }
+  },
+  {
+   "id": "KAMMA-STA-02",
+   "name": "KammaDisk",
+   "version": "1.0",
+   "internal_name": "scheibenstern_v1 + schwarm",
+   "task": "Finds young stars with a dust disc",
+   "result": "82 % found at 1 % false alarms (K - W3 colour alone: 3 %)",
+   "sha256": {
+    "config.json": "c0ad9e9eb013fd29e75ad8a2721ddcbc411328e54b184fdcb7620b1de1c75ffa",
+    "trees.npz": "1113476ef979c361ee50fbf3953beda8f0febb77a35390283e1d269e217ad213"
+   }
+  },
+  {
+   "id": "KAMMA-PSR-01",
+   "name": "KammaPulsar",
+   "version": "1.0",
+   "internal_name": "neutronenstern_art_v1_uhr + schwarm",
+   "task": "Sorts neutron stars by their clock: ordinary, binary, RRAT, magnetar, XDINS",
+   "result": "Magnetars: 91 % found at 1 % false alarms. RRATs: weak",
+   "sha256": {
+    "config.json": "77de3292498f5b67c5d288dd16d2df87c3fbb7e0fceb0260f401ba3eba7d70fe",
+    "trees.npz": "9946835a0c558f42dbf75d3cf42f1f175f695dcc7828ea41d1cdb63f9dfdb8d5"
+   }
+  },
+  {
+   "id": "KAMMA-XRY-01",
+   "name": "KammaAccretor",
+   "version": "1.0",
+   "internal_name": "akkretion_bat_v2 + schwarm",
+   "task": "Tells what powers a hard X-ray source: black hole, neutron star, white dwarf or cluster",
+   "result": "73 % average over 8 classes (chance 12.5 %)",
+   "sha256": {
+    "config.json": "dde7011e8bef8d8ecb2910b2e451c339725e09cc89f2acaed83878ff6ea15187",
+    "trees.npz": "0bb8ef5fcae82958e8511d405f85edf7af427bf2a6d254f15479a0ce08089712"
+   }
+  },
+  {
+   "id": "KAMMA-GAM-01",
+   "name": "KammaGamma",
+   "version": "1.0",
+   "internal_name": "strahlung_fermi_v3",
+   "task": "Sorts Fermi gamma-ray sources: pulsar, blazar types and others",
+   "result": "Pulsars: AUC 0.984. 84 % correct in 5 classes",
+   "sha256": {
+    "config.json": "054ad85aba909bfaa4fb6289e5863bf09ff29ff785692fe4bbee47629d6f6ace",
+    "net.npz": "16f4ba76c7e714b50fffc62c887b39cf0e70792c82ac888013c2017a0ff1767f",
+    "trees.npz": "1f70fa0a8997ca0b12f20430bacbfb57cc864cc9d09f3ef5c5bff624adbdf4a5"
+   }
+  },
+  {
+   "id": "KAMMA-FRB-01",
+   "name": "KammaBurst",
+   "version": "1.0",
+   "internal_name": "radioblitz_wiederholer_v1_alles + schwarm",
+   "task": "Finds single fast radio bursts that look like repeaters",
+   "result": "AUC 0.915 per burst, about 0.84 per source",
+   "sha256": {
+    "config.json": "4c78ed3da4ad7f4e75c708bd58d5dd74c6bdaeb3cd17d55bf8d55ba35a9e1640",
+    "trees.npz": "c72516eda59ff05017b82570a11ca6959db345a4519b5c039d1d01b6872339d7"
+   }
+  },
+  {
+   "id": "KAMMA-TRA-01",
+   "name": "KammaTransient",
+   "version": "1.0",
+   "internal_name": "bizarr_explosionen_v2 + schwarm",
+   "task": "Sorts bright flashes in the sky by their light curve: supernova types, nova, torn star",
+   "result": "Torn stars: 65 to 70 % found at 1 % false alarms",
+   "sha256": {
+    "config.json": "bec71c1d144c00be84a6f60019e95902ad260033e283849ff86a59ff9118e9a1",
+    "with_z.npz": "6244f33df27692542f772db5e5ea54e8b2f3934aedf6e602d3d1c98c012fa10d",
+    "without_z.npz": "62dbdc1da2f8942ee831907cc57dfab6e77c9babe48a78530665922d11dd87c9"
+   }
+  },
+  {
+   "id": "KAMMA-NEB-01",
+   "name": "KammaBubble",
+   "version": "1.0",
+   "internal_name": "infrarotblase_bild_v1",
+   "task": "Finds infrared bubbles around hot stars in WISE images",
+   "result": "91 % correct, half bubbles and half comparison fields (without shape: 82 %)",
+   "sha256": {
+    "config.json": "72b72a0ca424d1b2af14f00fce18f443aa67b9db284709ac63209e1bcf16dbc5",
+    "net.safetensors": "f370ed6f41e020d2b23371c523793c563d209852781cff8c6e6665eb0f067d3a"
+   }
+  },
+  {
+   "id": "KAMMA-GAL-01",
+   "name": "KammaGalaxy",
+   "version": "1.0",
+   "internal_name": "galaxienbild_v1",
+   "task": "Recognises the shape of a galaxy, including Einstein rings",
+   "result": "91 % correct in 4 real classes. Rings were tested in simulation only",
+   "sha256": {
+    "config.json": "40fc883732115fbd13a8de3f656f0c8ba120121808d12a4bfbcfe502bd65693f",
+    "net.safetensors": "3d934d4049747e5b1f6d104c622ee6dc6e19aada56728b188c16230053cf7fbd"
+   }
+  },
+  {
+   "id": "KAMMA-GAL-02",
+   "name": "KammaTidal",
+   "version": "1.0",
+   "internal_name": "gezeitenspur_bild_v1",
+   "task": "Finds disturbed and merging galaxies",
+   "result": "Disturbed or not: AUC 0.89. 63 % correct in 4 classes (chance 25 %)",
+   "sha256": {
+    "config.json": "0041e410d92835040d58aca12c7b15aa191e917c0c4144c5a896132b74f6e0a3",
+    "net.safetensors": "b013a0aea666289dee5fc59490a4818fdd460c1004dafde725d33328dd467b94"
+   }
+  },
+  {
+   "id": "KAMMA-GAL-03",
+   "name": "KammaSubhalo",
+   "version": "1.0",
+   "internal_name": "subhalo_zwerggalaxie_v1 + schwarm",
+   "task": "Tells dwarf galaxies with dark matter from globular clusters",
+   "result": "Borderline sizes: 95 % correct (size rule: 83 %)",
+   "sha256": {
+    "config.json": "f70fe977425d55d65f26c888d7935bc81a3c44fd468be1d9a5766ff81ec5fe82",
+    "trees.npz": "2f7215f917df51e2fff48ab83bb22e7a46c8a7a3e9017ac86b6da95beb2cfd7c"
+   }
+  },
+  {
+   "id": "KAMMA-GAL-04",
+   "name": "KammaDim",
+   "version": "1.0",
+   "internal_name": "dunkle_galaxie_alfalfa_v1 + schwarm",
+   "task": "Finds gas clouds that may be galaxies without visible stars",
+   "result": "AUC 0.848, 48 % found at 5 % false alarms",
+   "sha256": {
+    "config.json": "cf8aa179821f04dfeeebf3bb06773ac296dfaaa0ed6c07d3a3e40fb428de009c",
+    "trees.npz": "903df0baba89316e568c10910c7ef574846045f6ed825f4670018469f83cac64"
+   }
+  },
+  {
+   "id": "KAMMA-AGN-01",
+   "name": "KammaNucleus",
+   "version": "1.0",
+   "internal_name": "agn_seyfert2_v1 / agn_agn_breit_v1 + schwarm",
+   "task": "Finds active black holes in galaxies from colours and shape",
+   "result": "Broad-line: AUC 0.962. Hidden (Seyfert 2): AUC 0.917",
+   "sha256": {
+    "broad.npz": "cdc735b539ce2790475d2919c3c1f3958bf47ac976887b82874b7e3e119d299b",
+    "config.json": "28b0efdfb1af5de5b7ea7b827006a7d9b2fb761122442fa908bc085bee9d7728",
+    "seyfert2.npz": "f0a5f58901f5dc797f5747023b678bb85adac370d5232fc924dc24121e40906a"
+   }
+  },
+  {
+   "id": "KAMMA-QSO-01",
+   "name": "KammaQuasar",
+   "version": "1.0",
+   "internal_name": "quasar_v1",
+   "task": "Separates quasars from stars and galaxies with Gaia and WISE data",
+   "result": "98.6 % of quasars found at 1 % false alarms, 86 % at 0.1 %",
+   "sha256": {
+    "config.json": "c4a3cecb0c3370393ad403aadd03e27b4ab3a6ea2ea5638649a9851ba6bd803d",
+    "gaia_only.npz": "cafc4a3c6c9f097093d9fab8f3b6c2b342f8e77cae85d98adeff4cdabbd1570c",
+    "gaia_wise.npz": "5d1239f5644e5fd09980747d8e90b6596a9dd4c233a56962d7f86b5b6419b05a"
+   }
+  },
+  {
+   "id": "KAMMA-QSO-02",
+   "name": "KammaRedshift",
+   "version": "1.0",
+   "internal_name": "quasar_rotverschiebung_v1",
+   "task": "Estimates the redshift of a quasar without a spectrum from the ground",
+   "result": "Typical error 0.022 in Δz/(1+z), 26 % off by more than 0.1",
+   "sha256": {
+    "config.json": "85596506b1835185d3f8d0d4cf56bbfbaeedbeeec3fe7d1ef55ee08b7416f59f",
+    "trees.npz": "b8568ce8460750e505bd3e93351a2ecacb9ee12cdc8b436c75dcb1d651e7dce4"
+   }
+  },
+  {
+   "id": "KAMMA-LSS-01",
+   "name": "KammaCluster",
+   "version": "1.0",
+   "internal_name": "kosmisches_netz_haufen_v2 + schwarm",
+   "task": "Finds galaxies that belong to a galaxy cluster",
+   "result": "AUC 0.944. 50 of 141 X-ray clusters recovered",
+   "sha256": {
+    "config.json": "601a13ccb707be7710b5783fb307c376b50042a2286a6aa4125af78322e2b8c5",
+    "trees.npz": "cd03ff542858445194a0e04a5510c7a42fb1aa008b5e4be3b56f12b27127a62f"
+   }
+  },
+  {
+   "id": "KAMMA-LSS-02",
+   "name": "KammaWeb",
+   "version": "1.0",
+   "internal_name": "grossstruktur_v3 + schwarm",
+   "task": "Maps the cosmic web: superclusters, filaments and voids",
+   "result": "Superclusters AUC 0.920, filaments 0.864, voids 0.795",
+   "sha256": {
+    "config.json": "bbcb2575013f742b2860066dcddb3b73be3c280f0c63414712dc9ad4d5540fa0",
+    "filament.npz": "e6dbc3d78b778a682cf409883336e48ad9a869a1fe6824eae0b3f0a50fa376cf",
+    "supercluster.npz": "457f6d140383439cc4bd7bc0f116b1d96cd6733f16f8768abea508ab03fe366a",
+    "void.npz": "57e1e4a6320535a0585beb99f10beb226d3ccb7d661c1212522c1797fd5e8731"
+   }
+  },
+  {
+   "id": "KAMMA-JET-01",
+   "name": "KammaJet",
+   "version": "1.0",
+   "internal_name": "quarkjet_v1_teilchennetz",
+   "task": "Tells whether a quark or a gluon started a particle jet",
+   "result": "Simulation: AUC 0.902 (jet shape values: 0.876)",
+   "sha256": {
+    "config.json": "aceb646cd56f4790e17e1cebf1a2d027da073dec654038babb3c3c1a77b1ec99",
+    "net.safetensors": "6b7795d652a26b3b0ab6b417a06d6d9355cb267657db07c37ce4365e2885b77c"
    }
   }
  ]

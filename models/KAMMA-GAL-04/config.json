@@ -1,0 +1,44 @@
+{
+ "inputs": [
+  "hi_flux",
+  "w50",
+  "w20",
+  "w50_error",
+  "snr",
+  "log_mhi",
+  "distance_mpc",
+  "v_helio",
+  "rms",
+  "neighbour1_mpc",
+  "neighbour5_mpc",
+  "neighbour1_log_mhi",
+  "neighbour1_dv",
+  "max_neighbour_log_mhi"
+ ],
+ "features": [
+  "lflux",
+  "lw",
+  "form",
+  "lsnr",
+  "wfehler",
+  "logMH",
+  "Dist",
+  "Vhelio",
+  "RMS",
+  "nachbar1_mpc",
+  "nachbar5_mpc",
+  "nachbar1_masse",
+  "nachbar1_dv",
+  "masse_max_nachbarn"
+ ],
+ "classes": [
+  "visible_counterpart",
+  "no_visible_counterpart"
+ ],
+ "test": {
+  "auc": 0.8479,
+  "found_at_1pct": 0.2294,
+  "found_at_5pct": 0.4764,
+  "degraded_inputs_auc": 0.8182
+ }
+}

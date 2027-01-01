@@ -15,6 +15,7 @@ Multi-head neural network, 51 inputs, layers 72-40-24, 11 outputs, 7,973 paramet
 
 ## Limits
 
+- **Trained in Central Europe.** With coordinates from other continents version 1.0 failed (AUC 0.54 to 0.69 on worldwide meteors from October to December 2026). Version 1.1 sets foreign places to the centre of the training region and reaches 0.994 to 0.996 there. The weights are unchanged. `location="keep"` gives the old behaviour.
 - **A simple method is almost as good.** The network was compared with simple models trained on the same region. A linear fit reaches 0.192 mag (network 0.186), boosted trees reach 0.165 mag. For fireballs, a logistic regression has average precision 0.92. Sorting by the network's own magnitude output gives 0.93, its fireball output 0.89.
 - The input mass is itself derived from the measured light. Recognising a fireball is therefore an easy task here, not a forecast.
 - `h_end`, `vinit`, `dauer`, `log_masse` and `log_rest_g` mostly repeat inputs. They are kept for completeness.
@@ -39,4 +40,4 @@ print(out["mag"], out["feuerball"])
 
 ## Credit
 
-> Found with the help of KammaBolide v1.0 (KAMMA-MET-01) by KammaKamma, https://github.com/KammaKamma/kamma-models
+> Found with the help of KammaBolide v1.1 (KAMMA-MET-01) by KammaKamma, https://github.com/KammaKamma/kamma-models

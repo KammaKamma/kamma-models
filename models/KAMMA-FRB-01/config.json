@@ -1,0 +1,44 @@
+{
+ "inputs": [
+  "width_fitb",
+  "bc_width",
+  "scat_time",
+  "high_freq",
+  "low_freq",
+  "peak_freq",
+  "sp_idx",
+  "sp_run",
+  "n_sub_bursts",
+  "bonsai_snr",
+  "fluence",
+  "flux",
+  "dm_exc_ne2001",
+  "gb"
+ ],
+ "features": [
+  "l_breite",
+  "l_kasten",
+  "l_streu",
+  "streu_null",
+  "band",
+  "peak_freq",
+  "sp_idx",
+  "sp_run",
+  "n_teilblitze",
+  "l_snr",
+  "l_fluenz",
+  "l_fluss",
+  "l_dmexc",
+  "absb"
+ ],
+ "classes": [
+  "one_off",
+  "repeater_like"
+ ],
+ "test": {
+  "auc": 0.915,
+  "found_at_1pct": 0.1966,
+  "found_at_5pct": 0.6348,
+  "degraded_inputs_auc": 0.8623
+ }
+}

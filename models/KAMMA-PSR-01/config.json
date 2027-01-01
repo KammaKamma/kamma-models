@@ -1,0 +1,26 @@
+{
+ "inputs": [
+  "period_s",
+  "period_derivative"
+ ],
+ "features": [
+  "lP",
+  "lPdot",
+  "lB",
+  "lAlter",
+  "lEdot"
+ ],
+ "classes": [
+  "ordinary",
+  "binary",
+  "rrat",
+  "magnetar",
+  "xdins"
+ ],
+ "test": {
+  "auc": 0.9266,
+  "found_at_1pct": 0.41,
+  "found_at_5pct": 0.7033,
+  "degraded_inputs_auc": 0.8737
+ }
+}

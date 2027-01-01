@@ -1,0 +1,28 @@
+{
+ "inputs": [
+  "j",
+  "h",
+  "k",
+  "w1",
+  "w2"
+ ],
+ "features": [
+  "J_H",
+  "H_K",
+  "K_W1",
+  "W1_W2",
+  "J_W2",
+  "J_K",
+  "hat_J"
+ ],
+ "classes": [
+  "other",
+  "ultracool_dwarf"
+ ],
+ "test": {
+  "auc": 0.9603,
+  "found_at_1pct": 0.6335,
+  "found_at_5pct": 0.8434,
+  "degraded_inputs_auc": 0.9079
+ }
+}

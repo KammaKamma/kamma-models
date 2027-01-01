@@ -1,0 +1,45 @@
+{
+ "inputs": [
+  "period_d",
+  "duration_h",
+  "depth_ppm",
+  "radius_earth",
+  "insolation",
+  "teq_k",
+  "teff_k",
+  "logg",
+  "radius_sun"
+ ],
+ "features": [
+  "periode",
+  "dauer_h",
+  "tiefe_ppm",
+  "prad",
+  "insol",
+  "teq",
+  "teff",
+  "logg",
+  "srad",
+  "dauer_form",
+  "tiefe_stimmig",
+  "log_tiefe"
+ ],
+ "classes": [
+  "false_alarm",
+  "planet"
+ ],
+ "test": {
+  "kepler": {
+   "auc": 0.97,
+   "found_at_1pct": 0.4938,
+   "found_at_5pct": 0.8355,
+   "degraded_inputs_auc": 0.8898
+  },
+  "tess": {
+   "auc": 0.9568,
+   "found_at_1pct": 0.363,
+   "found_at_5pct": 0.7479,
+   "degraded_inputs_auc": 0.8109
+  }
+ }
+}

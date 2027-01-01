@@ -1,0 +1,61 @@
+{
+ "inputs": [
+  "flux",
+  "snr",
+  "spectral_index",
+  "spectral_index_lower",
+  "spectral_index_upper",
+  "chi_squared",
+  "l_deg",
+  "b_deg",
+  "w1mpro",
+  "w2mpro",
+  "w3mpro",
+  "w4mpro",
+  "ext_flg",
+  "radio_mjy",
+  "rosat_likelihood",
+  "gamma_energy_flux"
+ ],
+ "features": [
+  "lflux",
+  "spectral_index",
+  "idx_breite",
+  "chi_squared",
+  "lsnr",
+  "absb",
+  "zur_mitte",
+  "sinb",
+  "w1mpro",
+  "w12",
+  "w23",
+  "w34",
+  "x_zu_ir",
+  "ext_flg",
+  "wise_da",
+  "l_radio",
+  "radio_zu_x",
+  "radio_da",
+  "l_weich",
+  "weich_zu_hart",
+  "weich_da",
+  "gamma_da",
+  "l_gamma_zu_x"
+ ],
+ "classes": [
+  "low_mass_x_ray_binary",
+  "high_mass_x_ray_binary",
+  "galaxy_cluster",
+  "unobscured_black_hole",
+  "obscured_black_hole",
+  "jet_towards_us",
+  "pulsar_or_remnant",
+  "white_dwarf_with_disk"
+ ],
+ "test": {
+  "auc": 0.9543,
+  "found_at_1pct": 0.5377,
+  "found_at_5pct": 0.7924,
+  "degraded_inputs_auc": 0.9272
+ }
+}

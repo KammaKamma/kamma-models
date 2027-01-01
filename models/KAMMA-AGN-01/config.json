@@ -1,0 +1,74 @@
+{
+ "inputs": [
+  "flux_g",
+  "flux_r",
+  "flux_z",
+  "flux_w1",
+  "flux_w2",
+  "flux_w3",
+  "flux_ivar_g",
+  "flux_ivar_r",
+  "flux_ivar_z",
+  "flux_ivar_w1",
+  "flux_ivar_w2",
+  "flux_ivar_w3",
+  "ebv",
+  "morphtype",
+  "shape_r",
+  "sersic"
+ ],
+ "features": [
+  "mr",
+  "gr",
+  "rz",
+  "zw1",
+  "w12",
+  "w23",
+  "shape_r",
+  "ser",
+  "psf",
+  "mg",
+  "mz",
+  "mw1",
+  "mw2",
+  "mw3",
+  "gz",
+  "rw1",
+  "w13",
+  "rw2",
+  "zw2",
+  "sn_w1",
+  "sn_w2",
+  "sn_w3",
+  "sn_g",
+  "sn_r",
+  "sn_z",
+  "m_DEV",
+  "m_EXP",
+  "m_SER",
+  "m_REX",
+  "flaechenhell",
+  "kruemm",
+  "ir_kruemm",
+  "ebv"
+ ],
+ "min_snr_wise": 3.0,
+ "classes": [
+  "seyfert2",
+  "broad"
+ ],
+ "test": {
+  "seyfert2": {
+   "auc": 0.9167,
+   "found_at_1pct": 0.3987,
+   "found_at_5pct": 0.6885,
+   "degraded_inputs_auc": 0.8426
+  },
+  "broad": {
+   "auc": 0.9623,
+   "found_at_1pct": 0.7211,
+   "found_at_5pct": 0.8688,
+   "degraded_inputs_auc": 0.9381
+  }
+ }
+}

@@ -13,6 +13,7 @@ Gaia DR3 reflectance spectra. Pre-trained on SsODNet classes, refined on Mahlke 
 
 ## Limits
 
+- On other asteroids with classes from SsODNet it was right in 59.5 % of cases.
 - Rare classes are often missed, as the lower class average shows.
 - The published network was trained on all Mahlke objects after the cross-validation. Testing it on them again gives a figure that is too good.
 - Gaia ends at 1034 nm. The 2 µm band is missing, so metal-rich and other X types cannot be told apart.
