@@ -1,0 +1,16 @@
+{
+ "classes": [
+  "no_atmosphere_or_clouds",
+  "dead_CO2_world",
+  "abiotic_oxygen_trap",
+  "life_without_oxygen",
+  "life_with_oxygen",
+  "farming_or_early_industry",
+  "gas_planet"
+ ],
+ "wavelength_range_um": [
+  0.6,
+  12.0
+ ],
+ "points": 160
+}

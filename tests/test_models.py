@@ -42,6 +42,63 @@ def outputs():
     p = m.predict([{"a": 2.3615, "e": 0.0988, "sinI": 0.1113, "H": 15.5, "n": 99.19, "g": 36.87, "s": -39.6, "lLCE": 0.2}])
     assert m.cfg["classes"][p[0].argmax()] == "fam_4", "Vesta family expected"
     yield m.dir.name, p
+    yield from new_in_1_1(r)
+
+
+def light_curve(r, n=60, hours=7.3):
+    """Artificial asteroid with two brightness maxima per rotation."""
+    t = np.sort(r.uniform(0, 900, n))
+    return t, 12 + 0.15 * np.cos(4 * np.pi * t * 24 / hours) + r.normal(0, .005, n), np.full(n, 15.) + r.uniform(-3, 3, n)
+
+
+def new_in_1_1(r):
+    far = [{"utc": "2026-10-21T01:12:00", "vinit": 66.1, "h_beg": 112.0, "h_end": 92.0, "mass_kg": 5e-5, "elev": 48.0, "azim": 120.0, "lat_beg": -33.0, "lon_beg": 150.0}]
+    yield "KAMMA-MET-01 elsewhere", load("KAMMA-MET-01").predict(far)
+    yield "KAMMA-FAM-01 strict", load("KAMMA-FAM-01").predict([{"a": 2.3615, "e": 0.0988, "sinI": 0.1113, "H": 15.5, "n": 99.19, "g": 36.87, "s": -39.6, "lLCE": 0.2}], strict=True)
+    p = load("KAMMA-ROT-01").predict_curves(dr3=light_curve(r, 40), dr4=light_curve(r, 80))
+    assert abs(p[0] / 7.3 - 1) < .01, f"7.3 h expected, got {p}"
+    yield "KAMMA-ROT-01 curves", list(p)
+    for i, rows in json.loads((HERE / "examples.json").read_text(encoding="utf-8")).items():
+        m = load(i)
+        if i == "KAMMA-TRA-01":
+            curve = [(0.2, 1, 18.9), (3.2, 2, 18.5), (6.2, 1, 18.1), (12.3, 1, 18.4), (20.2, 2, 18.6)]
+            o = m.predict([curve] * len(rows), rows)
+        else:
+            o = m.predict(rows)
+        yield i, np.concatenate([np.ravel(v) for v in o]) if isinstance(o, tuple) else o
+    m = load("KAMMA-GAM-01")
+    yield m.dir.name, m.predict({k: r.normal(size=5) for k in m.cfg["inputs"]})
+    m = load("KAMMA-PLA-01")
+    yield "KAMMA-PLA-01 tess", m.predict([{"period_d": 3.1, "duration_h": 2.2, "depth_ppm": 900, "radius_earth": 2.4, "teff_k": 5100, "radius_sun": 0.8}], mission="tess")
+    for i in ("KAMMA-GAL-01", "KAMMA-GAL-02", "KAMMA-NEB-01", "KAMMA-JUP-01"):
+        m = load(i)
+        s = m.cfg["size"]
+        y, x = np.mgrid[0:s, 0:s] - s / 2
+        blob = 200 * np.exp(-(x ** 2 + 3 * y ** 2) / s * .3)
+        yield i, m.predict(np.stack([blob, blob * .8, blob * .5], -1)[None].clip(0, 255).astype(np.uint8))
+    stamp = r.normal(0, 5, (2, 3, 63, 63))
+    stamp[1, 0, 30:32] += 200
+    stamp[1, 2, 30:32] += 200
+    p = load("KAMMA-AST-03").predict(stamp)
+    assert p[1, 0] < .5 < p[0, 0], "streak expected in the second cutout only"
+    yield "KAMMA-AST-03", p
+    w = np.linspace(.6, 12, 300)
+    yield "KAMMA-BIO-01", load("KAMMA-BIO-01").predict(w, 1e-4 * np.exp(-((w - 4.3) / .2) ** 2), np.full(300, 2e-5))
+    jets = np.zeros((2, 40, 4))
+    for k, n in enumerate((12, 40)):
+        jets[k, :n] = np.c_[r.exponential(500 / n, n), r.normal(0, .1, n), r.normal(3, .1, n), r.choice([22, 211, -211, 130], n)]
+    p = load("KAMMA-JET-01").predict(jets)
+    assert p[0] > p[1], "few particles speak for a quark"
+    yield "KAMMA-JET-01", p
+    n = 400
+    sky = r.uniform(size=(2, n))
+    ra, dec, cz = 150 + 20 * sky[0], 20 * sky[1], r.uniform(4000, 9000, n)
+    ra[:40], dec[:40], cz[:40] = 160 + r.normal(0, .3, 40), 10 + r.normal(0, .3, 40), 6900 + r.normal(0, 500, 40)
+    p = load("KAMMA-LSS-01").predict(ra, dec, cz, r.uniform(9, 11.7, n), r.integers(-5, 6, n))
+    assert p[:40].mean() > p[40:].mean() + .2, "cluster members should score higher"
+    yield "KAMMA-LSS-01", p
+    xyz = np.r_[r.normal(0, 3, (150, 3)), r.uniform(-60, 60, (500, 3))]
+    yield "KAMMA-LSS-02", load("KAMMA-LSS-02").predict(xyz, np.full(len(xyz), 1.5))
 
 
 def flat(o):
@@ -53,9 +110,13 @@ def test_models():
         for f, h in e["sha256"].items():
             assert hashlib.sha256((HERE.parent / "models" / e["id"] / f).read_bytes()).hexdigest() == h, f"checksum {e['id']}/{f}"
     ref = json.loads((HERE / "reference.json").read_text())
+    done = set()
     for i, o in outputs():
+        done.add(i.split()[0])
         assert np.allclose(flat(o), ref[i], rtol=2e-3, atol=2e-4), f"{i}: {flat(o)[:5]} != {ref[i][:5]}"
         print("ok", i)
+    missing = {e["id"] for e in json.loads((HERE.parent / "models.json").read_text(encoding="utf-8"))["models"]} - done
+    assert not missing, f"models without a test: {missing}"
 
 
 if __name__ == "__main__":

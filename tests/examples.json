@@ -1,0 +1,267 @@
+{
+ "KAMMA-AST-04": [
+  {
+   "a_au": 17.8,
+   "e": 0.967,
+   "i_deg": 162.3
+  }
+ ],
+ "KAMMA-PLA-01": [
+  {
+   "period_d": 129.9,
+   "duration_h": 5.6,
+   "depth_ppm": 410,
+   "radius_earth": 1.17,
+   "insolation": 0.3,
+   "teq_k": 180,
+   "teff_k": 3755,
+   "logg": 4.74,
+   "radius_sun": 0.52
+  }
+ ],
+ "KAMMA-TEC-01": [
+  {
+   "g": 12.0,
+   "bp": 12.5,
+   "rp": 11.4,
+   "j": 10.6,
+   "h": 10.2,
+   "ks": 10.1,
+   "w1": 10.0,
+   "w2": 10.0,
+   "w3": 9.9,
+   "parallax_mas": 5
+  }
+ ],
+ "KAMMA-STA-01": [
+  {
+   "j": 15.4,
+   "h": 15.5,
+   "k": 15.6,
+   "w1": 15.1,
+   "w2": 13.2
+  }
+ ],
+ "KAMMA-STA-02": [
+  {
+   "j": 9.5,
+   "h": 8.6,
+   "k": 7.9,
+   "w1": 7.0,
+   "w2": 6.4,
+   "w3": 4.2,
+   "w4": 2.1,
+   "w3_snr": 60,
+   "w4_snr": 40
+  }
+ ],
+ "KAMMA-PSR-01": [
+  {
+   "period_s": 5.54,
+   "period_derivative": 1.1e-10
+  }
+ ],
+ "KAMMA-XRY-01": [
+  {
+   "flux": 25,
+   "snr": 12,
+   "spectral_index": 2.0,
+   "spectral_index_lower": 1.8,
+   "spectral_index_upper": 2.2,
+   "chi_squared": 5,
+   "l_deg": 120,
+   "b_deg": 40,
+   "w1mpro": 11.0,
+   "w2mpro": 10.2,
+   "w3mpro": 7.5,
+   "w4mpro": 5.0,
+   "ext_flg": 0
+  }
+ ],
+ "KAMMA-FRB-01": [
+  {
+   "width_fitb": 0.002,
+   "bc_width": 0.008,
+   "scat_time": 0.0005,
+   "high_freq": 550,
+   "low_freq": 420,
+   "peak_freq": 480,
+   "sp_idx": 20,
+   "sp_run": -90,
+   "n_sub_bursts": 2,
+   "bonsai_snr": 15,
+   "fluence": 4,
+   "flux": 1,
+   "dm_exc_ne2001": 300,
+   "gb": 45
+  }
+ ],
+ "KAMMA-TRA-01": [
+  {
+   "duration_d": 30,
+   "rise_d": 10,
+   "fade_d": 20,
+   "peak_mag": 18.1,
+   "peak_band": "g",
+   "b_deg": 40,
+   "a_v": 0.1
+  },
+  {
+   "duration_d": 30,
+   "rise_d": 10,
+   "fade_d": 20,
+   "peak_mag": 18.1,
+   "peak_band": "g",
+   "b_deg": 40,
+   "a_v": 0.1,
+   "redshift": 0.05,
+   "peak_abs_mag": -18.7
+  }
+ ],
+ "KAMMA-GAL-03": [
+  {
+   "abs_mag_v": -4.2,
+   "half_light_radius_pc": 35,
+   "ellipticity": 0.3,
+   "surface_brightness": 27.5
+  }
+ ],
+ "KAMMA-GAL-04": [
+  {
+   "hi_flux": 0.9,
+   "w50": 35,
+   "w20": 55,
+   "w50_error": 6,
+   "snr": 7,
+   "log_mhi": 7.9,
+   "distance_mpc": 25,
+   "v_helio": 1800,
+   "rms": 2.3,
+   "neighbour1_mpc": 0.4,
+   "neighbour5_mpc": 1.5,
+   "neighbour1_log_mhi": 9.2,
+   "neighbour1_dv": 60,
+   "max_neighbour_log_mhi": 9.6
+  }
+ ],
+ "KAMMA-AGN-01": [
+  {
+   "flux_g": 20,
+   "flux_r": 45,
+   "flux_z": 80,
+   "flux_w1": 120,
+   "flux_w2": 110,
+   "flux_w3": 400,
+   "flux_ivar_g": 400,
+   "flux_ivar_r": 200,
+   "flux_ivar_z": 80,
+   "flux_ivar_w1": 4,
+   "flux_ivar_w2": 1,
+   "flux_ivar_w3": 0.002,
+   "ebv": 0.03,
+   "morphtype": "DEV",
+   "shape_r": 2.1,
+   "sersic": 4
+  }
+ ],
+ "KAMMA-QSO-01": [
+  {
+   "phot_g_mean_mag": 19.2,
+   "phot_bp_mean_mag": 19.4,
+   "phot_rp_mean_mag": 18.8,
+   "phot_bp_rp_excess_factor": 1.2,
+   "phot_g_mean_flux_over_error": 200,
+   "phot_g_n_obs": 250,
+   "parallax": 0.05,
+   "parallax_error": 0.3,
+   "pmra": 0.1,
+   "pmra_error": 0.3,
+   "pmdec": -0.1,
+   "pmdec_error": 0.3,
+   "pmra_pmdec_corr": 0.1,
+   "ruwe": 1.0,
+   "astrometric_excess_noise": 0.2,
+   "astrometric_excess_noise_sig": 0.5,
+   "cw1": 15.6,
+   "cw1e": 0.03,
+   "cw2": 14.5,
+   "cw2e": 0.03,
+   "w3mpro": 11.8,
+   "w3sigmpro": 0.2
+  },
+  {
+   "phot_g_mean_mag": 19.2,
+   "phot_bp_mean_mag": 19.4,
+   "phot_rp_mean_mag": 18.8,
+   "phot_bp_rp_excess_factor": 1.2,
+   "phot_g_mean_flux_over_error": 200,
+   "phot_g_n_obs": 250,
+   "parallax": 0.05,
+   "parallax_error": 0.3,
+   "pmra": 0.1,
+   "pmra_error": 0.3,
+   "pmdec": -0.1,
+   "pmdec_error": 0.3,
+   "pmra_pmdec_corr": 0.1,
+   "ruwe": 1.0,
+   "astrometric_excess_noise": 0.2,
+   "astrometric_excess_noise_sig": 0.5
+  }
+ ],
+ "KAMMA-QSO-02": [
+  {
+   "phot_g_mean_mag": 19.2,
+   "phot_bp_mean_mag": 19.4,
+   "phot_rp_mean_mag": 18.8,
+   "phot_bp_rp_excess_factor": 1.2,
+   "phot_g_mean_flux_over_error": 200,
+   "phot_g_n_obs": 250,
+   "parallax": 0.05,
+   "parallax_error": 0.3,
+   "pmra": 0.1,
+   "pmra_error": 0.3,
+   "pmdec": -0.1,
+   "pmdec_error": 0.3,
+   "pmra_pmdec_corr": 0.1,
+   "ruwe": 1.0,
+   "astrometric_excess_noise": 0.2,
+   "astrometric_excess_noise_sig": 0.5,
+   "cw1": 15.6,
+   "cw1e": 0.03,
+   "cw2": 14.5,
+   "cw2e": 0.03,
+   "w3mpro": 11.8,
+   "w3sigmpro": 0.2,
+   "redshift_qsoc": 1.5,
+   "redshift_qsoc_lower": 1.49,
+   "redshift_qsoc_upper": 1.51,
+   "flags_qsoc": 0,
+   "zscore_qsoc": 0.98,
+   "ccfratio_qsoc": 0.95
+  },
+  {
+   "phot_g_mean_mag": 19.2,
+   "phot_bp_mean_mag": 19.4,
+   "phot_rp_mean_mag": 18.8,
+   "phot_bp_rp_excess_factor": 1.2,
+   "phot_g_mean_flux_over_error": 200,
+   "phot_g_n_obs": 250,
+   "parallax": 0.05,
+   "parallax_error": 0.3,
+   "pmra": 0.1,
+   "pmra_error": 0.3,
+   "pmdec": -0.1,
+   "pmdec_error": 0.3,
+   "pmra_pmdec_corr": 0.1,
+   "ruwe": 1.0,
+   "astrometric_excess_noise": 0.2,
+   "astrometric_excess_noise_sig": 0.5,
+   "cw1": 15.6,
+   "cw1e": 0.03,
+   "cw2": 14.5,
+   "cw2e": 0.03,
+   "w3mpro": 11.8,
+   "w3sigmpro": 0.2
+  }
+ ]
+}

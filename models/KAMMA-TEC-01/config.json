@@ -1,0 +1,32 @@
+{
+ "inputs": [
+  "bp",
+  "g",
+  "rp",
+  "j",
+  "h",
+  "ks",
+  "w1",
+  "w2",
+  "w3",
+  "w4",
+  "parallax_mas"
+ ],
+ "features": [
+  "M_G",
+  "bp_rp",
+  "g_rp",
+  "g_j",
+  "j_h",
+  "h_ks",
+  "ks_w1",
+  "w1_w2",
+  "w2_w3",
+  "w3_w4"
+ ],
+ "classes": [
+  "normal_star",
+  "infrared_excess_like_partial_dyson_sphere"
+ ],
+ "threshold_0_1_percent_false_alarms": 0.9773763026590314
+}

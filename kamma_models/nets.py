@@ -82,3 +82,51 @@ class FamilyNet(nn.Module):
 
     def forward(self, x):
         return self.n(x)
+
+
+class ImageNet(nn.Module):
+    """Small image classifier used by KammaGalaxy, KammaTidal, KammaBubble, KammaVortex and KammaStreak."""
+    def __init__(self, steps, head):
+        super().__init__()
+        c = lambda a, b, s: nn.Sequential(nn.Conv2d(a, b, 3, s, 1), nn.GroupNorm(4, b), nn.SiLU())
+        self.f = nn.Sequential(*[c(*t) for t in steps])
+        self.k = head
+
+    def forward(self, x):
+        h = self.f(x)
+        return self.k(torch.cat([h.mean((2, 3)), h.amax((2, 3))], 1))
+
+
+def image_net(kind, classes):
+    if kind == "galaxy":
+        b = 32
+        return ImageNet([(3, b, 1), (b, b, 1), (b, 2 * b, 2), (2 * b, 2 * b, 1), (2 * b, 4 * b, 2), (4 * b, 4 * b, 1), (4 * b, 6 * b, 2), (6 * b, 6 * b, 2)],
+                        nn.Sequential(nn.Linear(12 * b, 128), nn.SiLU(), nn.Dropout(.3), nn.Linear(128, classes)))
+    b = 24
+    if kind == "streak":
+        return ImageNet([(3, b, 1), (b, 2 * b, 2), (2 * b, 2 * b, 1), (2 * b, 4 * b, 2), (4 * b, 4 * b, 1), (4 * b, 4 * b, 2), (4 * b, 4 * b, 2)],
+                        nn.Sequential(nn.Linear(8 * b, 96), nn.SiLU(), nn.Dropout(.2), nn.Linear(96, classes)))
+    return ImageNet([(3, b, 1), (b, 2 * b, 2), (2 * b, 2 * b, 1), (2 * b, 4 * b, 2), (4 * b, 4 * b, 1), (4 * b, 6 * b, 2), (6 * b, 6 * b, 2)],
+                    nn.Sequential(nn.Dropout(.3), nn.Linear(12 * b, classes)))
+
+
+class BiosphereNet(nn.Module):
+    def __init__(self):
+        super().__init__()
+        def bl(a, b, k, p): return nn.Sequential(nn.Conv1d(a, b, k, padding=k // 2), nn.BatchNorm1d(b), nn.GELU(), nn.MaxPool1d(p))
+        self.k = nn.Sequential(bl(1, 32, 5, 1), bl(32, 48, 5, 2), bl(48, 64, 5, 2), bl(64, 96, 3, 2))
+        self.kopf = nn.Sequential(nn.Flatten(), nn.Linear(96 * 20, 128), nn.GELU(), nn.Dropout(.2), nn.Linear(128, 7))
+
+    def forward(self, x):
+        return self.kopf(self.k(torch.asinh(x / 3)))
+
+
+class JetNet(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.phi = nn.Sequential(nn.Linear(11, 128), nn.SiLU(), nn.Linear(128, 128), nn.SiLU(), nn.Linear(128, 96), nn.SiLU())
+        self.f = nn.Sequential(nn.Linear(192, 128), nn.SiLU(), nn.Dropout(.1), nn.Linear(128, 128), nn.SiLU(), nn.Linear(128, 1))
+
+    def forward(self, x, m):
+        h = self.phi(x) * m
+        return self.f(torch.cat([h.sum(1) / 20, h.amax(1)], 1))[:, 0]

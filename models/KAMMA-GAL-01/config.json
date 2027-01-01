@@ -1,0 +1,10 @@
+{
+ "size": 69,
+ "classes": [
+  "smooth",
+  "face_on_disk_without_arms",
+  "edge_on_disk",
+  "spiral",
+  "einstein_ring"
+ ]
+}

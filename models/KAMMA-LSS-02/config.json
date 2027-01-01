@@ -1,0 +1,49 @@
+{
+ "inputs": [
+  "xyz",
+  "weight"
+ ],
+ "features": [
+  "d1",
+  "d4",
+  "d8",
+  "d16",
+  "d32",
+  "d64",
+  "w2",
+  "w4",
+  "w8",
+  "n16",
+  "n32",
+  "laenglich16",
+  "flach16",
+  "laenglich64",
+  "flach64",
+  "versatz64"
+ ],
+ "classes": [
+  "supercluster",
+  "filament",
+  "void"
+ ],
+ "test": {
+  "supercluster": {
+   "auc": 0.92,
+   "found_at_1pct": 0.217,
+   "found_at_5pct": 0.5659,
+   "degraded_inputs_auc": 0.7976
+  },
+  "filament": {
+   "auc": 0.8637,
+   "found_at_1pct": 0.1101,
+   "found_at_5pct": 0.3153,
+   "degraded_inputs_auc": 0.8176
+  },
+  "void": {
+   "auc": 0.7947,
+   "found_at_1pct": 0.0979,
+   "found_at_5pct": 0.2947,
+   "degraded_inputs_auc": 0.7472
+  }
+ }
+}

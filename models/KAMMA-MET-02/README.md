@@ -14,6 +14,7 @@ LightGBM, 10/50/90 % quantiles for two targets: end height in km and ln of the e
 
 ## Limits
 
+- On worldwide meteors from October to December 2026 the error was 1.5 to 1.6 km, below 50 km 7.6 to 12.9 km.
 - **Weak for the deep meteors that matter for meteorites:** below 50 km the mean error is 6.1 km (42 test cases).
 - The test was a random split, so meteors of the same night can be in both parts.
 

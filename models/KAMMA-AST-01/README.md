@@ -13,6 +13,7 @@ ZTF alerts from nights in November 2026. Label: known small body from the alert'
 
 ## Limits
 
+- On later nights (December 2026) the AUC was 0.998 or higher, but at 0.1 % false alarms it found between 47 and 95 % per night. Choose the threshold for each night.
 - The test figures were measured with the mean of both probabilities. The nightly search and this code use the mean of both logits, which did at least as well in a separate test.
 - **One alert is never a discovery.** Several detections must link to a plausible orbit and be checked against known objects.
 - A later network of the same series was not compared on this test.

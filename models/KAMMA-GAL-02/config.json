@@ -1,0 +1,9 @@
+{
+ "size": 96,
+ "classes": [
+  "minor_disturbance",
+  "major_disturbance",
+  "undisturbed",
+  "merger"
+ ]
+}

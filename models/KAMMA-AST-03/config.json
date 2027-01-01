@@ -1,0 +1,10 @@
+{
+ "classes": [
+  "nothing",
+  "long_streak",
+  "short_streak",
+  "one_sided_jet",
+  "diffraction_cross"
+ ],
+ "threshold_on_1_minus_nothing": null
+}

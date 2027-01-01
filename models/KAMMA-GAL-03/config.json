@@ -1,0 +1,24 @@
+{
+ "inputs": [
+  "abs_mag_v",
+  "half_light_radius_pc",
+  "ellipticity",
+  "surface_brightness"
+ ],
+ "features": [
+  "M_V",
+  "lr",
+  "ellipticity",
+  "sb"
+ ],
+ "classes": [
+  "globular_cluster",
+  "dwarf_galaxy"
+ ],
+ "test": {
+  "auc": 0.9998,
+  "found_at_1pct": 0.9959,
+  "found_at_5pct": 0.9986,
+  "degraded_inputs_auc": 0.9628
+ }
+}

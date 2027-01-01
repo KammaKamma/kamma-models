@@ -1,0 +1,26 @@
+{
+ "inputs": [
+  "a_au",
+  "e",
+  "i_deg"
+ ],
+ "features": [
+  "a",
+  "e",
+  "i",
+  "q",
+  "Q",
+  "TJ",
+  "inv_a"
+ ],
+ "classes": [
+  "asteroid",
+  "comet"
+ ],
+ "test": {
+  "auc": 0.9887,
+  "found_at_1pct": 0.9326,
+  "found_at_5pct": 0.9794,
+  "degraded_inputs_auc": 0.9801
+ }
+}
